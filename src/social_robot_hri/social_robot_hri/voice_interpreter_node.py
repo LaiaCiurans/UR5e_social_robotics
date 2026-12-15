@@ -95,6 +95,9 @@ class VoiceInterpreterNode(Node):
         if text in ('hello', 'hi', 'say hello', 'wave'):
             return 'hello'
 
+        if text in ('custom', 'custom motion'):
+            return 'custom_motion'
+
         return None
 
 

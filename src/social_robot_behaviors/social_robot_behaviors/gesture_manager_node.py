@@ -14,6 +14,7 @@ GESTURE_FILES = {
     'handshake': 'handshake_moveit.yaml',
     'give5': 'give5_moveit.yaml',
     'hello': 'hello_moveit.yaml',
+    'custom_motion': 'custom_motion_moveit.yaml',
 }
 
 
