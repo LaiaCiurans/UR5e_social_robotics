@@ -1,4 +1,4 @@
-common:
+ccommon:
   execute: true
   group_name: ur_manipulator
   ik_link: tool0
@@ -11,42 +11,43 @@ common:
 
 steps:
   - name: home_start
+    motion_type: moveJ
     target_xyz: [0, -400, 500]
     target_rpy: [90.0, 0.0, 0.0]
     seed_from_joint_states: false
     seed_joints: [-60, -60, -100, 170, -60, 0]
-    duration: 4.0
     sleep_after: 1.0
 
   - name: approach_first_person
+    motion_type: planned
     target_xyz: [-300, -300, 500]
     target_rpy: [0.0, 0.0, 90.0]
     seed_from_joint_states: true
-    duration: 4.0
     sleep_after: 1.0
 
   - name: first_highfive
+    motion_type: moveJ
     target_xyz: [-300, -400, 500]
     target_rpy: [0.0, 0.0, 90.0]
     seed_from_joint_states: true
-    duration: 2.0
     sleep_after: 0.5
 
   - name: retreat_first_person
+    motion_type: planned
     target_xyz: [-300, -300, 500]
     target_rpy: [0.0, 0.0, 90.0]
     seed_from_joint_states: true
-    duration: 2.0
     sleep_after: 0.5
 
   - name: move_to_second_person
+    motion_type: planned
     target_xyz: [0, -300, 500]
     target_rpy: [0.0, 0.0, 90.0]
     seed_from_joint_states: true
-    duration: 4.0
     sleep_after: 0.5
 
   - name: second_highfive
+    motion_type: moveJ
     target_xyz: [0, -400, 500]
     target_rpy: [0.0, 0.0, 90.0]
     seed_from_joint_states: true
@@ -54,16 +55,16 @@ steps:
     sleep_after: 0.5
 
   - name: retreat_second_person
+    motion_type: planned
     target_xyz: [0, -300, 500]
     target_rpy: [0.0, 0.0, 90.0]
     seed_from_joint_states: true
-    duration: 2.0
     sleep_after: 1.0
 
   - name: home_end
+    motion_type: planned
     target_xyz: [0, -400, 500]
     target_rpy: [90.0, 0.0, 0.0]
     seed_from_joint_states: false
     seed_joints: [-60, -60, -100, 170, -60, 0]
-    duration: 4.0
     sleep_after: 1.0
